@@ -1,0 +1,15 @@
+import api from './axios'
+
+export const getDashboard = () => api.get('/admin/dashboard')
+export const getUsers = (params) => api.get('/admin/users', { params })
+export const updateUserStatus = (id, status) => api.patch(`/admin/users/${id}/status`, { status })
+export const getAllCategories = () => api.get('/admin/categories')
+export const createCategory = (data) => api.post('/admin/categories', data)
+export const updateCategory = (id, data) => api.put(`/admin/categories/${id}`, data)
+export const deleteCategory = (id) => api.delete(`/admin/categories/${id}`)
+export const bulkUpdatePrices = (data) => api.patch('/admin/categories/bulk-prices', data)
+export const getAllPickups = (params) => api.get('/admin/pickups', { params })
+export const assignAgent = (data) => api.post('/admin/pickups/assign-agent', data)
+export const getAllTransactions = (params) => api.get('/admin/transactions', { params })
+export const getAllFeedback = (params) => api.get('/admin/feedback', { params })
+export const respondToFeedback = (id, data) => api.post(`/admin/feedback/${id}/respond`, data)
